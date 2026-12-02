@@ -5,6 +5,11 @@
    ========================================================================= */
 
 export const CHANGELOG = [
+  { version: "Beta 2.3", date: "2026-12-02", changes: [
+    "Sketch — tap Draw (✎ on phones) to doodle on a leather-bound legal pad and send it",
+    "Pencil, marker, waxy crayon, and eraser, three sizes each, and a wooden tray of ten crayons",
+    "Undo (Ctrl/⌘-Z), and Clear tears the page away",
+  ]},
   { version: "Beta 2.2.1", date: "2026-10-28", changes: [
     "Chrome no longer offers to save GIF searches, friend names, or chat names as your login",
   ]},
