@@ -6,7 +6,6 @@ import { recordVoice, renderWave, fmtDur } from "./audio.js";
 import { CallManager } from "./calls.js";
 import * as sfx from "./sfx.js";
 import { giphyReady, trendingGifs, searchGifs, isGiphyUrl } from "./giphy.js";
-import { openSketch } from "./sketch.js";
 import { CHANGELOG, VERSION_LABEL } from "./changelog.js";
 
 /* ---------- tiny DOM helper ---------- */
@@ -427,14 +426,9 @@ function openConv(id) {
   const photoBtn = el("button", { class: "btn", text: "Photo", onclick: () => $("#imgInput").click() });
   const voiceBtn = el("button", { class: "btn", text: "Voice", onclick: toggleVoice });
   const sendBtn = el("button", { class: "btn blue", text: "Send", onclick: sendText });
-  const drawBtn = el("button", { class: "btn drawbtn", title: "Draw a sketch", "aria-label": "Draw", onclick: () => openSketch({
-    title: "Sketch for " + conv.name,
-    onSend: async file => { const url = await store.uploadImage(file); store.sendMessage(id, { image: url }); sfx.playSend(); },
-  }) }, [el("span", { class: "full", text: "Draw" }), el("span", { class: "glyph", text: "✎" })]);
   const gifBtn = giphyReady() ? el("button", { class: "btn", text: "GIF", onclick: () => gifPanel ? closeGifs() : openGifs() }) : null;
   const composer = el("div", { class: "composer metal" }, [
     photoBtn,
-    drawBtn,
     gifBtn,
     el("div", { class: "field" }, [ta]),
     voiceBtn,
